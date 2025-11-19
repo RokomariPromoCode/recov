@@ -1,0 +1,98 @@
+<!-- _includes/header.html -->
+<header id="siteHeader" class="site-header" role="banner">
+  <!-- TOP ROW -->
+  <div class="header-top container">
+    <!-- MOBILE TOP ROW: logo, search, search button, menu icon -->
+    <div class="mobile-top mobile-only">
+      <div class="mobile-left">
+        <a class="brand-link" href="{{ '/' | relative_url }}">
+          <img src="{{ '/assets/logo.png' | relative_url }}" alt="logo" class="logo">
+        </a>
+      </div>
+
+      <div class="mobile-search-wrap">
+        <input id="globalSearchMobile" class="search-input" type="search" placeholder="Search title, author, category..." />
+        <button id="mobileSearchBtnTop" class="search-btn" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="mobile-right">
+        <button id="menuToggle" class="hamburger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <!-- DESKTOP TOP ROW: logo, page title, search, socials -->
+    <div class="desktop-top desktop-only">
+      <div class="left">
+        <a class="brand-link" href="{{ '/' | relative_url }}">
+          <img src="{{ '/assets/logo.png' | relative_url }}" alt="logo" class="logo">
+        </a>
+        <div class="site-title">
+          <div class="title-main">Rokomari Coupon Code</div>
+          <div class="title-sub">Affiliate deals & summaries</div>
+        </div>
+      </div>
+
+      <div class="center">
+        <!-- centered on desktop (optional) -->
+      </div>
+
+      <div class="right">
+        <div class="search-wrap">
+          <input id="globalSearch" class="search-input" type="search" placeholder="Search title, author, category..." />
+          <button id="searchBtn" class="search-btn" aria-label="Search">🔍</button>
+        </div>
+
+        <div class="socials">
+          <a href="#" class="social" aria-label="Facebook">f</a>
+          <a href="#" class="social" aria-label="Instagram">ig</a>
+          <a href="#" class="social" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE TITLE ROW (below top row) -->
+  <div class="mobile-title-row mobile-only">
+    <div class="container">
+      <h1 class="mobile-site-heading">Rokomari Coupon Code</h1>
+    </div>
+  </div>
+
+  <!-- DESKTOP MENU ROW (different color) -->
+  <nav class="menu-row desktop-only" role="navigation" aria-label="Main menu">
+    <div class="container menu-row-inner">
+      <ul id="menuItems" class="menu inline-menu">
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Latest</a></li>
+        <li><a href="#">Offers</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="{{ '/contact' | relative_url }}">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MOBILE SLIDE MENU (from right -> left) -->
+  <aside id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <button id="mobileMenuClose" class="mobile-close" aria-label="Close menu">✕</button>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="#">Latest</a></li>
+          <li><a href="#">Offers</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="{{ '/contact' | relative_url }}">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="mobile-socials">
+        <a href="#" class="social">f</a>
+        <a href="#" class="social">ig</a>
+        <a href="#" class="social">yt</a>
+      </div>
+    </div>
+  </aside>
+</header>

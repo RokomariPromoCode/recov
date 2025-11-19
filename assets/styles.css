@@ -1,0 +1,167 @@
+/* ====== Cards layout — copy/paste this to assets/styles.css ====== */
+
+/* Container grid for cards: responsive columns */
+.cards-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: start;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Card box */
+.cards-area .card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(16,24,40,0.06);
+  overflow: hidden;
+  transition: transform .16s ease, box-shadow .16s ease;
+  display: flex;
+  flex-direction: row;            /* image (left) + content (right) */
+  align-items: flex-start;
+  min-height: 150px;
+}
+
+/* Hover lift */
+.cards-area .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(16,24,40,0.12);
+}
+
+/* Card content layout */
+.cards-area .card .card-content {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Left image column — fixed width to keep cards uniform */
+.cards-area .card .media {
+  flex: 0 0 160px;              /* fixed image column */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fbfcfd;
+  padding: 12px;
+  border-right: 1px solid #f0f0f0;
+  box-sizing: border-box;
+}
+
+/* Image sizing: ensure image stays within the media box */
+.cards-area .card .media img {
+  width: 136px;                 /* image fits inside media column */
+  height: 192px;                /* consistent book cover aspect */
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+/* If image is SVG placeholder, center it nicely */
+.cards-area .card .media svg {
+  width: 120px;
+  height: 120px;
+}
+
+/* Right text body */
+.cards-area .card .body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+}
+
+/* Title: clamp lines, avoid overflow */
+.cards-area .card .title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.28;
+  color: #0f172a;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;   /* show max 2 lines */
+  overflow: hidden;
+}
+
+/* small hr */
+.cards-area .card .hr {
+  height: 1px;
+  background: #eef2f5;
+  border-radius: 2px;
+  margin: 6px 0;
+}
+
+/* description: limit height and add ellipsis */
+.cards-area .card .desc {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  max-height: 3.0em; /* approx 2 lines */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* footer row (offer + button) pinned to bottom */
+.cards-area .card .offer-row {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Buy button */
+.cards-area .card .btn {
+  background: #1f8a3d;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(31,138,61,0.18);
+}
+
+/* Mobile: stack image on top, content below */
+@media (max-width: 680px) {
+  .cards-area {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .cards-area .card {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .cards-area .card .card-content { flex-direction: column; }
+  .cards-area .card .media {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .cards-area .card .media img {
+    width: 160px;
+    height: 220px;
+    max-width: 100%;
+    margin: 0 auto;
+    display:block;
+  }
+  .cards-area .card .title { -webkit-line-clamp: 2; }
+  main { padding-top: var(--header-height-mobile, 116px); } /* keep header offset */
+}
+
+/* Force priority in case other rules override them */
+.cards-area .card,
+.cards-area .card .media,
+.cards-area .card .media img,
+.cards-area .card .body { box-sizing: border-box !important; }
+
+/* debug helper (temporary) */
+/* .cards-area { outline: 1px dashed rgba(0,0,0,0.04); } */
